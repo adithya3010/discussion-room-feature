@@ -23,82 +23,167 @@ const ProfessionalPage = () => {
         <div className="absolute animate-float-fast left-1/2 bottom-10 w-56 h-56 bg-gradient-to-br from-purple-200 to-teal-100 rounded-full opacity-20 blur-2xl" />
       </div>
       <div className="w-full max-w-8xl bg-white/80 rounded-3xl shadow-2xl p-8 md:p-12 flex flex-col items-center relative overflow-hidden border border-teal-100 z-10 backdrop-blur-xl animate-fade-in">
-        {/* Hero Section */}
-        <div className="w-full flex flex-col items-center mb-12 animate-fade-in">
-          <div className="flex items-center gap-4 mb-4">
-            <Briefcase className="h-12 w-12 text-teal-600 drop-shadow-xl" />
-            <GraduationCap className="h-12 w-12 text-purple-600 drop-shadow-xl" />
-          </div>
-          <h1 className="text-4xl md:text-5xl font-extrabold text-gray-900 mb-2 text-center tracking-tight bg-gradient-to-r from-teal-600 to-purple-600 bg-clip-text text-transparent">Professional Collaboration</h1>
+        {/* Page Title & Intro */}
+        <div className="w-full flex flex-col items-center mb-10 animate-fade-in">
+          <h1 className="text-4xl md:text-5xl font-extrabold text-gray-900 mb-2 text-center tracking-tight bg-gradient-to-r from-teal-600 to-purple-600 bg-clip-text text-transparent">Partner with Nirvaha</h1>
           <p className="text-lg text-gray-700 mb-4 text-center max-w-2xl">
-            Partner with Nirvaha to bring holistic wellness to your organization or institution. We offer tailored solutions for companies and educational institutions seeking to enhance mental health, productivity, and community well-being.
+            Choose the best collaboration for your organization or school. Our programs are designed to improve mental health, boost productivity, and create a happier community.
           </p>
-          <a href="#collab-form" className="mt-2 bg-gradient-to-r from-teal-500 to-purple-500 text-white px-8 py-3 rounded-full font-semibold shadow-lg hover:from-teal-600 hover:to-purple-600 transition flex items-center gap-2 text-lg hover:scale-105">
-            Start Collaboration <ArrowRight className="h-5 w-5" />
-          </a>
+        </div>
+
+        {/* Collaboration Options */}
+        <div className="w-full grid md:grid-cols-2 gap-8 mb-12 animate-fade-in">
+          {/* Corporate Collaboration Card */}
+          <div className="bg-gradient-to-br from-teal-100 to-white rounded-2xl p-8 shadow-xl border-2 border-teal-200 flex flex-col items-center hover:scale-[1.025] hover:shadow-2xl transition-all duration-200">
+            <div className="flex items-center gap-3 mb-2">
+              <Briefcase className="h-7 w-7 text-teal-600" />
+              <h2 className="text-2xl font-bold text-teal-700">For Companies</h2>
+            </div>
+            <p className="text-gray-700 mb-4">Empower your employees with wellness programs, stress management, and 24/7 support. Perfect for businesses of any size.</p>
+            <ul className="list-disc pl-8 text-gray-700 mb-4">
+              <li>Wellness programs for employees</li>
+              <li>Stress management workshops (onsite & online)</li>
+              <li>24/7 emotional support chat</li>
+              <li>Executive coaching & leadership training</li>
+              <li>Team-building wellness events</li>
+              <li>Confidential teletherapy</li>
+              <li>Monthly progress reports</li>
+            </ul>
+            <div className="mt-4 p-4 rounded-xl bg-teal-50 border border-teal-200">
+              <h3 className="font-semibold text-teal-700 mb-4 text-lg text-center">Pricing</h3>
+              <div className="grid grid-cols-1 gap-3 mb-2 w-full">
+                <div className="bg-teal-200/60 rounded-lg p-3 flex flex-col items-center">
+                  <span className="font-bold text-teal-900 text-xl text-center">₹15,000<span className="text-base font-normal">/month</span></span>
+                  <span className="text-sm text-teal-800 text-center">Starter (up to 50 employees)</span>
+                </div>
+                <div className="bg-teal-300/60 rounded-lg p-3 flex flex-col items-center">
+                  <span className="font-bold text-teal-900 text-xl text-center">₹25,000<span className="text-base font-normal">/month</span></span>
+                  <span className="text-sm text-teal-800 text-center">Growth (up to 200 employees)</span>
+                </div>
+                <div className="bg-teal-400/60 rounded-lg p-3 flex flex-col items-center">
+                  <span className="font-bold text-teal-900 text-xl text-center">Custom</span>
+                  <span className="text-sm text-teal-800 text-center">Enterprise (200+ employees)</span>
+                </div>
+              </div>
+              <p className="text-xs text-gray-500 mt-2">All plans include onboarding, analytics, and dedicated support.</p>
+              <a href="/brochure-corporate.pdf" download className="mt-4 inline-flex items-center gap-2 bg-gradient-to-r from-teal-500 to-purple-500 text-white px-5 py-2 rounded-full font-semibold shadow hover:from-teal-600 hover:to-purple-600 transition text-sm">
+                <Download className="h-4 w-4" /> Download Corporate Brochure
+              </a>
+            </div>
+          </div>
+          {/* School Collaboration Card */}
+          <div className="bg-gradient-to-br from-purple-100 to-white rounded-2xl p-8 shadow-xl border-2 border-purple-200 flex flex-col items-center hover:scale-[1.025] hover:shadow-2xl transition-all duration-200">
+            <div className="flex items-center gap-3 mb-2">
+              <GraduationCap className="h-7 w-7 text-purple-600" />
+              <h2 className="text-2xl font-bold text-purple-700">For Schools</h2>
+            </div>
+            <p className="text-gray-700 mb-4">Support students and staff with counseling, wellness events, and parent engagement. Ideal for schools and colleges.</p>
+            <ul className="list-disc pl-8 text-gray-700 mb-4">
+              <li>Student counseling & mental health support</li>
+              <li>Wellness programs for staff</li>
+              <li>On-campus & online wellness events</li>
+              <li>Peer support groups</li>
+              <li>Workshops on emotional intelligence</li>
+              <li>Parent engagement sessions</li>
+              <li>Annual wellness report</li>
+            </ul>
+            <div className="mt-4 p-4 rounded-xl bg-purple-50 border border-purple-200">
+              <h3 className="font-semibold text-purple-700 mb-4 text-lg text-center">Pricing & Requirements</h3>
+              <div className="grid grid-cols-1 gap-3 mb-2 w-full">
+                <div className="bg-purple-200/60 rounded-lg p-3 flex flex-col items-center">
+                  <span className="font-bold text-purple-900 text-xl text-center">₹10,000<span className="text-base font-normal">/month</span></span>
+                  <span className="text-sm text-purple-800 text-center">Standard (up to 300 students)</span>
+                </div>
+                <div className="bg-purple-300/60 rounded-lg p-3 flex flex-col items-center">
+                  <span className="font-bold text-purple-900 text-xl text-center">₹18,000<span className="text-base font-normal">/month</span></span>
+                  <span className="text-sm text-purple-800 text-center">Premium (up to 800 students)</span>
+                </div>
+                <div className="bg-purple-400/60 rounded-lg p-3 flex flex-col items-center">
+                  <span className="font-bold text-purple-900 text-xl text-center">Custom</span>
+                  <span className="text-sm text-purple-800 text-center">Contact us for larger institutions</span>
+                </div>
+              </div>
+              <div className="mt-2 p-3 rounded-lg bg-purple-100 border border-purple-200">
+                <span className="font-semibold text-purple-700">Requirements:</span>
+                <ul className="list-disc pl-6 text-gray-700 text-sm mt-1">
+                  <li>Wellness coordinator at school</li>
+                  <li>Access to student groups</li>
+                  <li>Parental consent for counseling</li>
+                </ul>
+              </div>
+              <a href="/brochure-school.pdf" download className="mt-4 inline-flex items-center gap-2 bg-gradient-to-r from-purple-500 to-teal-500 text-white px-5 py-2 rounded-full font-semibold shadow hover:from-purple-600 hover:to-teal-600 transition text-sm">
+                <Download className="h-4 w-4" /> Download School Brochure
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* How It Works Section */}
+        <div className="w-full max-w-3xl mx-auto mb-12 animate-fade-in">
+          <h2 className="text-2xl font-bold text-gray-900 mb-4 text-center">How Collaboration Works</h2>
+          <ol className="list-decimal pl-6 text-gray-700 text-lg space-y-2">
+            <li>Contact us using the form below.</li>
+            <li>We schedule a discovery call to understand your needs.</li>
+            <li>Get a custom proposal and demo.</li>
+            <li>Onboard your team or students to Nirvaha.</li>
+            <li>Receive ongoing support and progress updates.</li>
+          </ol>
         </div>
 
         {/* Collaboration Types */}
         <div className="w-full grid md:grid-cols-2 gap-8 mb-12 animate-fade-in">
-          {/* Corporate Wellness Card */}
+          {/* Corporate Collaboration Card */}
           <div className="bg-gradient-to-br from-teal-100 to-white rounded-2xl p-8 shadow-xl border-2 border-teal-200 flex flex-col hover:scale-[1.025] hover:shadow-2xl transition-all duration-200">
             <div className="flex items-center gap-3 mb-4">
               <Briefcase className="h-7 w-7 text-teal-600" />
-              <h2 className="text-2xl font-bold text-teal-700">Corporate Wellness</h2>
+              <h2 className="text-2xl font-bold text-teal-700">Corporate Collaboration</h2>
             </div>
-            <ul className="list-disc pl-8 text-gray-700 mb-2">
-              <li>Employee wellness assessments and analytics</li>
-              <li>Stress management workshops and mindfulness training</li>
-              <li>24/7 AI-powered emotional support for staff</li>
-              <li>Executive coaching and leadership programs</li>
-              <li>Custom wellness events and team-building activities</li>
-              <li>Confidential teletherapy and crisis support</li>
+            <ul className="list-disc pl-8 text-gray-700 mb-4">
+              <li>Custom wellness programs for employees</li>
+              <li>Onsite & virtual stress management workshops</li>
+              <li>AI-powered emotional support (24/7 chat)</li>
+              <li>Executive coaching & leadership development</li>
+              <li>Team-building wellness events</li>
+              <li>Confidential teletherapy & crisis support</li>
+              <li>Monthly analytics & impact reports</li>
             </ul>
+            <div className="mt-4 p-4 rounded-xl bg-teal-50 border border-teal-200">
+              <h3 className="font-semibold text-teal-700 mb-2">Pricing</h3>
+              <ul className="list-disc pl-6 text-gray-700">
+                <li>Starter: ₹15,000/month (up to 50 employees)</li>
+                <li>Growth: ₹25,000/month (up to 200 employees)</li>
+                <li>Enterprise: Custom pricing for 200+ employees</li>
+              </ul>
+              <p className="text-xs text-gray-500 mt-2">All plans include onboarding, analytics, and dedicated support.</p>
+            </div>
           </div>
-          {/* University Partnerships Card */}
+          {/* School Collaboration Card */}
           <div className="bg-gradient-to-br from-purple-100 to-white rounded-2xl p-8 shadow-xl border-2 border-purple-200 flex flex-col hover:scale-[1.025] hover:shadow-2xl transition-all duration-200">
             <div className="flex items-center gap-3 mb-4">
               <GraduationCap className="h-7 w-7 text-purple-600" />
-              <h2 className="text-2xl font-bold text-purple-700">University & School Partnerships</h2>
+              <h2 className="text-2xl font-bold text-purple-700">School Collaboration</h2>
             </div>
-            <ul className="list-disc pl-8 text-gray-700 mb-2">
-              <li>Student counseling and mental health resources</li>
-              <li>Faculty and staff wellness programs</li>
-              <li>On-campus and virtual wellness events</li>
-              <li>Peer support and discussion rooms for students</li>
-              <li>Workshops on emotional intelligence and resilience</li>
-              <li>Research collaborations in mental health and AI</li>
+            <ul className="list-disc pl-8 text-gray-700 mb-4">
+              <li>Student counseling & mental health resources</li>
+              <li>Faculty & staff wellness programs</li>
+              <li>On-campus & virtual wellness events</li>
+              <li>Peer support & discussion rooms for students</li>
+              <li>Workshops on emotional intelligence & resilience</li>
+              <li>Parent engagement sessions</li>
+              <li>Annual wellness impact report</li>
             </ul>
+            <div className="mt-4 p-4 rounded-xl bg-purple-50 border border-purple-200">
+              <h3 className="font-semibold text-purple-700 mb-2">Pricing & Requirements</h3>
+              <ul className="list-disc pl-6 text-gray-700">
+                <li>Standard: ₹10,000/month (up to 300 students)</li>
+                <li>Premium: ₹18,000/month (up to 800 students)</li>
+                <li>Custom: Contact us for larger institutions</li>
+              </ul>
+              <p className="text-xs text-gray-500 mt-2">Requirements: Dedicated wellness coordinator, access to student groups, and parental consent for counseling.</p>
+            </div>
           </div>
         </div>
 
-        {/* Benefits & Steps Section */}
-        <div className="w-full grid md:grid-cols-2 gap-8 mb-12 animate-fade-in">
-          {/* Benefits Card */}
-          <div className="bg-gradient-to-r from-teal-50 to-purple-100 rounded-xl p-8 flex flex-col items-center text-center shadow-lg border-2 border-teal-200 hover:scale-[1.02] hover:shadow-2xl transition-all duration-200">
-            <Users className="h-8 w-8 text-teal-600 mb-2 drop-shadow" />
-            <h3 className="font-semibold text-2xl mb-2 text-teal-700">Why Partner with Nirvaha?</h3>
-            <ul className="list-disc pl-4 text-gray-700 text-left">
-              <li>Customizable, scalable wellness solutions</li>
-              <li>HIPAA-compliant, secure data handling</li>
-              <li>Evidence-based, holistic approach</li>
-              <li>Dedicated account management</li>
-              <li>Proven results in engagement and well-being</li>
-            </ul>
-          </div>
-          {/* Steps Card */}
-          <div className="bg-gradient-to-r from-purple-50 to-teal-100 rounded-xl p-8 flex flex-col items-center text-center shadow-lg border-2 border-purple-200 hover:scale-[1.02] hover:shadow-2xl transition-all duration-200">
-            <CheckCircle className="h-8 w-8 text-green-600 mb-2 drop-shadow" />
-            <h3 className="font-semibold text-2xl mb-2 text-purple-700">How to Collaborate</h3>
-            <ol className="list-decimal pl-4 text-gray-700 text-left">
-              <li>Contact us with your organization or institution details</li>
-              <li>Schedule a discovery call with our wellness team</li>
-              <li>Receive a tailored proposal and demo</li>
-              <li>Onboard your team or students to Nirvaha</li>
-              <li>Ongoing support and impact measurement</li>
-            </ol>
-          </div>
-        </div>
 
         {/* Download Brochure & Requirements */}
         <div className="w-full flex flex-col md:flex-row gap-6 mb-12 justify-center items-center animate-fade-in">

@@ -3,9 +3,13 @@ import { ArrowRight, Play, Star, Users, Award, CheckCircle } from 'lucide-react'
 import BlurText from './BlurText';
 import { motion } from 'framer-motion';
 import { WritingText } from './WritingText';
+import { useAuth } from '../contexts/AuthContext';
+import { useNavigate } from 'react-router-dom';
 
 const Hero = () => {
   const [shouldAnimate, setShouldAnimate] = useState(false);
+  const { user } = useAuth();
+  const navigate = useNavigate();
 
   useEffect(() => {
     // Trigger animation when landing page starts rolling up (5.6s when splash starts disappearing)
@@ -15,6 +19,15 @@ const Hero = () => {
     }, 5600);
     return () => clearTimeout(timer);
   }, []);
+
+  const handleJourneyClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    if (!user) {
+      navigate('/login');
+    } else {
+      navigate('/personalized-sessions'); // or any main feature page
+    }
+  };
 
   return (
     <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden">
@@ -102,10 +115,13 @@ const Hero = () => {
 
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mb-6 sm:mb-8">
-              <a href="/login" className="group bg-gradient-to-r from-teal-600 to-purple-600 text-white px-6 sm:px-8 py-3 sm:py-4 rounded-full font-semibold hover:shadow-xl transform hover:scale-105 transition-all duration-300 flex items-center justify-center space-x-2 text-base sm:text-lg">
+              <button
+                onClick={handleJourneyClick}
+                className="group bg-gradient-to-r from-teal-600 to-purple-600 text-white px-6 sm:px-8 py-3 sm:py-4 rounded-full font-semibold hover:shadow-xl transform hover:scale-105 transition-all duration-300 flex items-center justify-center space-x-2 text-base sm:text-lg"
+              >
                 <span>Start Your Healing Journey</span>
                 <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
-              </a>
+              </button>
               
               <button className="group bg-white text-gray-700 px-6 sm:px-8 py-3 sm:py-4 rounded-full font-semibold border-2 border-gray-200 hover:border-teal-300 hover:shadow-lg transition-all duration-300 flex items-center justify-center space-x-2 text-base sm:text-lg">
                 <Play className="h-5 w-5 text-teal-600" />

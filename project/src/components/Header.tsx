@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef, createContext, useContext } from 'react';
-import { Menu, X, Heart, Phone, Mail } from 'lucide-react';
+import { Menu, X, Heart, Phone, Mail, User } from 'lucide-react';
+import { useAuth } from '../contexts/AuthContext';
 
 // Context to provide the bounding rect of the header Nirvaha
 export const HeaderNirvahaRectContext = createContext<DOMRect | null>(null);
@@ -13,6 +14,7 @@ const Header: React.FC<HeaderProps> = ({ onNirvahaClick }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [nirvahaRect, setNirvahaRect] = useState<DOMRect | null>(null);
   const nirvahaRef = useRef<HTMLSpanElement>(null);
+  const { user } = useAuth();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -126,9 +128,20 @@ const Header: React.FC<HeaderProps> = ({ onNirvahaClick }) => {
                 <Phone className="h-5 w-5" />
                 <span className="text-base">Emergency Support</span>
               </a>
+              {user ? (
+                <>
+                  <span className="flex items-center space-x-2 bg-gradient-to-r from-teal-100 to-purple-100 px-4 py-2 rounded-full font-medium text-teal-700 text-lg">
+                    Hey, {user.displayName || user.email?.split('@')[0] || 'User'}
+                  </span>
+                  <a href="/profile" className="flex items-center gap-2 bg-gradient-to-r from-teal-600 to-purple-600 text-white px-6 py-2 rounded-full font-medium text-lg hover:shadow-lg transform hover:scale-105 transition-all duration-200">
+                    <User className="h-5 w-5" /> Profile
+                  </a>
+                </>
+              ) : (
               <a href="/login" className="bg-gradient-to-r from-teal-600 to-purple-600 text-white px-6 py-2 rounded-full font-medium text-lg hover:shadow-lg transform hover:scale-105 transition-all duration-200">
                 Start Journey
               </a>
+              )}
             </div>
 
             {/* Mobile Menu Button */}

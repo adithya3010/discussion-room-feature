@@ -17,6 +17,26 @@ const botReplies = [
   "I'm always here for you. Would you like to talk more about it?"
 ];
 
+
+const distressPhrases = [
+  "i'm upset", "i'm distressed", "i'm overwhelmed", "i want to die", "i'm suicidal"
+];
+const unrelatedTopics = ["politics", "technology", "finance", "medical"];
+
+const determineResponse = (message: string) => {
+  for (const topic of unrelatedTopics) {
+    if (message.toLowerCase().includes(topic)) {
+      return `As ZenChat, I focus on emotional well-being and inner peace. Let me know if I can support you on your personal journey.`;
+    }
+  }
+  for (const phrase of distressPhrases) {
+    if (message.toLowerCase().includes(phrase)) {
+      return `I hear your pain and I'm here to support you. However, I strongly encourage you to reach out to mental health professionals who can provide the help you need. Please contact a mental health helpline or counselor immediately. You are not alone in this journey.`;
+    }
+  }
+  return null;
+};
+
 const ZenChat = () => {
   const [input, setInput] = useState("");
   const [audioFile, setAudioFile] = useState<File | null>(null);
@@ -26,10 +46,21 @@ const ZenChat = () => {
   ]);
   const [loading, setLoading] = useState(false);
   const chatEndRef = useRef<HTMLDivElement>(null);
+  const websocketRef = useRef<WebSocket | null>(null);
+  const chatId = useRef<string>(crypto.randomUUID());
 
   useEffect(() => {
     chatEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
   }, [chat]);
+
+  // Cleanup WebSocket on unmount
+  useEffect(() => {
+    return () => {
+      if (websocketRef.current) {
+        websocketRef.current.close();
+      }
+    };
+  }, []);
 
   // Simulate audio recording (for demo)
   const handleRecord = () => {
@@ -48,6 +79,83 @@ const ZenChat = () => {
     }
   };
 
+  // DivineChat WebSocket logic
+  const connectWebSocket = (message: string) => {
+    // Mental health check
+    const predefinedResponse = determineResponse(message);
+    if (predefinedResponse) {
+      setChat((prev) => [...prev, { sender: 'bot', text: predefinedResponse }]);
+      setLoading(false);
+      return;
+    }
+
+    // Close previous connection
+    if (websocketRef.current) {
+      websocketRef.current.close();
+    }
+
+    const url = "wss://backend.buildpicoapps.com/api/chatbot/chat";
+    websocketRef.current = new WebSocket(url);
+    setLoading(true);
+
+    websocketRef.current.addEventListener("open", () => {
+      websocketRef.current?.send(
+        JSON.stringify({
+          chatId: chatId.current,
+          appId: "quality-among",
+          systemPrompt: "You are ZenChat, a compassionate emotional wellness guide. Respond with empathy, mindfulness, and supportive advice. Avoid medical, financial, or political topics.",
+          message: message,
+        })
+      );
+    });
+
+    websocketRef.current.onmessage = (event) => {
+      try {
+        const data = JSON.parse(event.data);
+        if (data.type === 'error') {
+          setLoading(false);
+          setChat((prev) => [...prev, { sender: 'bot', text: "I'm having trouble connecting right now. Please try again later." }]);
+          return;
+        }
+        if (data.message || data.content) {
+          setLoading(false);
+          setChat((prev) => {
+            const last = prev[prev.length - 1];
+            if (last && last.sender === 'bot') {
+              return [...prev.slice(0, -1), { ...last, text: last.text + " " + (data.message || data.content) }];
+            } else {
+              return [...prev, { sender: 'bot', text: data.message || data.content }];
+            }
+          });
+        }
+      } catch (e) {
+        if (event.data !== '[DONE]') {
+          setLoading(false);
+          setChat((prev) => {
+            const last = prev[prev.length - 1];
+            if (last && last.sender === 'bot') {
+              return [...prev.slice(0, -1), { ...last, text: last.text + " " + event.data }];
+            } else {
+              return [...prev, { sender: 'bot', text: event.data }];
+            }
+          });
+        }
+      }
+    };
+
+    websocketRef.current.onerror = () => {
+      setLoading(false);
+      setChat((prev) => [...prev, { sender: 'bot', text: "I'm having trouble connecting right now. Please try again later." }]);
+    };
+
+    websocketRef.current.onclose = (event) => {
+      setLoading(false);
+      if (event.code !== 1000) {
+        setChat((prev) => [...prev, { sender: 'bot', text: "The connection was interrupted. Please try again." }]);
+      }
+    };
+  };
+
   const handleSend = (message?: string) => {
     const userMessage = message || input.trim();
     if (!userMessage) return;
@@ -55,16 +163,7 @@ const ZenChat = () => {
     setInput("");
     setAudioFile(null);
     setLoading(true);
-    setTimeout(() => {
-      // Simulate bot reply
-      let reply = botReplies[Math.floor(Math.random() * botReplies.length)];
-      // Occasionally send a positive affirmation
-      if (Math.random() < 0.3) {
-        reply += "\n\n" + positiveAffirmations[Math.floor(Math.random() * positiveAffirmations.length)];
-      }
-      setChat((prev) => [...prev, { sender: 'bot', text: reply }]);
-      setLoading(false);
-    }, 1200);
+    connectWebSocket(userMessage);
   };
 
   const handleSubmit = (e: React.FormEvent) => {

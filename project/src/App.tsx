@@ -16,18 +16,22 @@ import PersonalizedSessions from './components/PersonalizedSessions';
 import DiscussionRooms from './components/DiscussionRooms';
 import ProfessionalPage from './components/ProfessionalPage';
 import Login from './components/Login';
-import Registration from './components/Registration';
 import SplashCursor from './components/SplashCursor';
 import SplashScreen from './components/SplashScreen';
 import RegisterEvent from './components/RegisterEvent';
 import RoomDetails from './components/RoomDetails';
 import CreateRoom from './components/CreateRoom';
+import RegistrationForm from './components/RegistrationForm';
+import Profile from './components/Profile';
+import ProtectedRoute from './components/ProtectedRoute';
+import { AuthProvider, useAuth } from './contexts/AuthContext';
 
-function App() {
+export default function App() {
   const location = useLocation();
   const navigate = useNavigate();
+  const { user } = useAuth();
   const [showSplash, setShowSplash] = useState(false);
-  const [splashCompleted, setSplashCompleted] = useState(false);
+  // const [splashCompleted, setSplashCompleted] = useState(false);
   const splashAutoShown = useRef(false);
   const splashTriggeredByClick = useRef(false);
 
@@ -35,7 +39,6 @@ function App() {
   useEffect(() => {
     if (location.pathname === '/' && !splashAutoShown.current) {
             setShowSplash(true);
-            setSplashCompleted(false);
       splashAutoShown.current = true;
           }
   }, []); // Only run on first mount
@@ -44,20 +47,19 @@ function App() {
   const handleNirvahaClick = () => {
     splashTriggeredByClick.current = true;
           setShowSplash(true);
-          setSplashCompleted(false);
+    setShowSplash(true);
   };
-
   const handleSplashFinish = () => {
     console.log('[App] Splash finished, starting landing page animation immediately');
     setShowSplash(false);
-    setSplashCompleted(true);
+    // setSplashCompleted(true); // removed unused
+    setShowSplash(false);
     if (splashTriggeredByClick.current) {
       splashTriggeredByClick.current = false;
       if (location.pathname !== '/') {
         navigate('/');
       }
     }
-    window.scrollTo(0, 0);
   };
 
   const handleFlyToHeader = () => {
@@ -69,7 +71,7 @@ function App() {
     console.log('[App] Force showing splash for testing');
     localStorage.removeItem('splashShown');
     setShowSplash(true);
-    setSplashCompleted(false);
+    // setSplashCompleted(false); // removed unused
   };
 
   // Add to window for testing (remove in production)
@@ -84,7 +86,7 @@ function App() {
   }, [showSplash]);
 
   return (
-    <>
+    <AuthProvider>
       <Header onNirvahaClick={handleNirvahaClick} />
       <div className="min-h-screen">
         <SplashCursor />
@@ -108,7 +110,7 @@ function App() {
             <Route path="/" element={
               <>
                 <Hero />
-                <Services />
+                {user && <Services />}
                 <Community />
                 <Professional />
                 <Contact />
@@ -122,19 +124,23 @@ function App() {
             <Route path="/marketplace" element={<Marketplace />} />
             <Route path="/events" element={<WellnessEvents />} />
             <Route path="/personalized-sessions" element={<PersonalizedSessions />} />
-            <Route path="/register" element={<Registration />} />
+            <Route path="/register" element={<RegistrationForm />} />
             <Route path="/discussion-rooms" element={<DiscussionRooms />} />
             <Route path="/room-details" element={<RoomDetails />} />
             <Route path="/create-room" element={<CreateRoom />} />
             <Route path="/professional" element={<ProfessionalPage />} />
             <Route path="/login" element={<Login />} />
             <Route path="/register-event" element={<RegisterEvent />} />
+            <Route path="/profile" element={<Profile />} />
+            <Route path="/services" element={<ProtectedRoute><Services /></ProtectedRoute>} />
           </Routes>
         </main>
         {location.pathname !== '/login' && location.pathname !== '/register' && <Footer />}
       </div>
-    </>
+    </AuthProvider>
   );
 }
 
-export default App;
+// Tracks whether the splash screen has completed (for possible future use)
+
+// (Already declared inside App component)

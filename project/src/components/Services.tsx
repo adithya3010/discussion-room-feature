@@ -1,7 +1,12 @@
 import React from 'react';
 import { Brain, Heart, Users, Music, Palette, BookOpen, Zap, Shield } from 'lucide-react';
+import { useAuth } from '../contexts/AuthContext';
+import { useNavigate } from 'react-router-dom';
 
 const Services = () => {
+  const { user } = useAuth();
+  const navigate = useNavigate();
+  if (!user) return null;
   const services = [
     {
       icon: Brain,
@@ -33,6 +38,17 @@ const Services = () => {
     }
   ];
 
+  const handleServiceClick = (e: React.MouseEvent, service: any) => {
+    e.preventDefault();
+    if (!user) {
+      navigate('/login');
+    } else {
+      // You can navigate to a service-specific page here
+      // For now, just show an alert
+      alert(`Welcome to ${service.title}!`);
+    }
+  };
+
   return (
     <section id="services" className="py-20 bg-gray-50">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -51,14 +67,16 @@ const Services = () => {
         {/* Services Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
           {services.map((service, index) => (
-            <div key={index} className="group bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 hover:transform hover:-translate-y-2">
+            <button
+              key={index}
+              className="group bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 hover:transform hover:-translate-y-2 text-left"
+              onClick={e => handleServiceClick(e, service)}
+            >
               <div className={`w-12 h-12 bg-gradient-to-r ${service.color} rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300`}>
                 <service.icon className="h-6 w-6 text-white" />
               </div>
-              
               <h3 className="text-xl font-semibold text-gray-900 mb-3">{service.title}</h3>
               <p className="text-gray-600 mb-4 text-sm leading-relaxed">{service.description}</p>
-              
               <ul className="space-y-2">
                 {service.features.map((feature, featureIndex) => (
                   <li key={featureIndex} className="flex items-center space-x-2 text-sm">
@@ -67,7 +85,7 @@ const Services = () => {
                   </li>
                 ))}
               </ul>
-            </div>
+            </button>
           ))}
         </div>
 

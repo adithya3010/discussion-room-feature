@@ -1,70 +1,103 @@
-import React, { useState } from 'react';
-import { FcGoogle } from 'react-icons/fc';
-import { FaApple } from 'react-icons/fa';
+import React, { useState } from "react";
+import { auth, googleProvider } from "../firebase";
+import { signInWithPopup, signInWithEmailAndPassword } from "firebase/auth";
+import { FaApple } from "react-icons/fa";
+import { useNavigate } from "react-router-dom";
 
 const Login = () => {
-  const [form, setForm] = useState({ email: '', password: '' });
-  const [error, setError] = useState('');
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const [showSuccess, setShowSuccess] = useState(false);
+  const navigate = useNavigate();
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
+  const handleGoogleSignIn = async () => {
+    try {
+      await signInWithPopup(auth, googleProvider);
+      setShowSuccess(true);
+      setTimeout(() => {
+        setShowSuccess(false);
+        navigate("/");
+      }, 2000);
+    } catch (error) {
+      setError("Google sign-in failed");
+    }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  // Placeholder for Apple sign-in
+  const handleAppleSignIn = async () => {
+    alert("Apple sign-in is not yet implemented.");
+  };
+
+  const handleEmailAuth = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Simulate login validation
-    if (!form.email || !form.password) {
-      setError('Please enter both email and password.');
-    } else {
-      setError('');
-      // Simulate successful login
-      alert('Logged in (demo only)');
+    setError("");
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+      setShowSuccess(true);
+      setTimeout(() => {
+        setShowSuccess(false);
+        navigate("/");
+      }, 2000);
+    } catch (err: any) {
+      setError("Incorrect email or password. Please try again.");
     }
   };
 
   return (
-    <section className="min-h-screen flex items-center justify-center bg-gradient-to-br from-teal-100 via-white to-purple-100 px-4 py-12 pt-24">
-      <div className="w-full max-w-md bg-white/90 rounded-3xl shadow-2xl flex flex-col items-center p-10 border border-teal-100">
-        <h1 className="text-3xl font-bold text-gray-900 mb-2 text-center">Sign In to Nirvaha</h1>
-        <p className="text-md text-gray-600 mb-8 text-center">Start your wellness journey with us.</p>
-        <form onSubmit={handleSubmit} className="w-full flex flex-col gap-4 mb-4">
+    <div className="flex flex-col items-center justify-center min-h-screen bg-gradient-to-br from-teal-200 via-white to-purple-200">
+      {showSuccess && (
+        <div className="fixed top-8 left-1/2 transform -translate-x-1/2 bg-green-500 text-white px-6 py-3 rounded-xl shadow-lg z-50 text-lg font-semibold animate-fade-in">
+          Login successful!
+        </div>
+      )}
+      <div className="bg-white/80 p-16 sm:p-20 rounded-3xl shadow-2xl flex flex-col items-center w-full max-w-lg">
+        <h2 className="text-3xl font-bold mb-8">Sign in to Nirvaha</h2>
+        <form onSubmit={handleEmailAuth} className="w-full flex flex-col gap-5 mb-8">
           <input
             type="email"
-            name="email"
             placeholder="Email"
-            value={form.email}
-            onChange={handleChange}
-            className="rounded-full border-2 border-teal-200 p-3 bg-white/90 focus:outline-none focus:ring-2 focus:ring-teal-400 transition text-gray-800"
+            className="rounded-full border-2 border-teal-200 p-4 bg-white/90 focus:outline-none focus:ring-2 focus:ring-teal-400 transition text-gray-800 text-lg"
+            value={email}
+            onChange={e => setEmail(e.target.value)}
             required
           />
           <input
             type="password"
-            name="password"
             placeholder="Password"
-            value={form.password}
-            onChange={handleChange}
-            className="rounded-full border-2 border-teal-200 p-3 bg-white/90 focus:outline-none focus:ring-2 focus:ring-teal-400 transition text-gray-800"
+            className="rounded-full border-2 border-teal-200 p-4 bg-white/90 focus:outline-none focus:ring-2 focus:ring-teal-400 transition text-gray-800 text-lg"
+            value={password}
+            onChange={e => setPassword(e.target.value)}
             required
           />
-          {error && <div className="text-red-500 text-sm text-center">{error}</div>}
-          <button type="submit" className="w-full bg-gradient-to-r from-teal-500 to-purple-500 text-white rounded-full py-3 px-6 font-semibold shadow hover:from-teal-600 hover:to-purple-600 transition text-lg">Sign In</button>
+          {error && <div className="text-red-500 text-base text-center">{error}</div>}
+          <button
+            type="submit"
+            className="w-full bg-gradient-to-r from-teal-500 to-purple-500 text-white rounded-full py-4 px-8 font-semibold shadow hover:from-teal-600 hover:to-purple-600 transition text-xl"
+          >
+            Sign In
+          </button>
         </form>
-        <div className="w-full flex items-center gap-2 my-4">
-          <div className="flex-1 h-px bg-gray-200" />
-          <span className="text-gray-400 text-sm">or</span>
-          <div className="flex-1 h-px bg-gray-200" />
-        </div>
-        <button className="w-full flex items-center justify-center gap-3 bg-white border-2 border-teal-200 rounded-full py-3 px-6 font-semibold text-gray-700 shadow hover:bg-teal-50 transition mb-2">
-          <FcGoogle size={24} />
+        <button
+          onClick={handleGoogleSignIn}
+          className="w-full flex items-center justify-center gap-3 bg-gradient-to-r from-teal-500 to-purple-500 text-white px-8 py-3 rounded-full font-medium shadow hover:from-teal-600 hover:to-purple-600 transition mb-3 text-lg"
+        >
           Sign in with Google
         </button>
-        <button className="w-full flex items-center justify-center gap-3 bg-black text-white rounded-full py-3 px-6 font-semibold shadow hover:bg-gray-900 transition mb-2">
-          <FaApple size={20} />
-          Sign in with Apple
+        <button
+          onClick={handleAppleSignIn}
+          className="w-full flex items-center justify-center gap-3 bg-black text-white px-8 py-3 rounded-full font-medium shadow hover:bg-gray-900 transition mb-4 text-lg"
+        >
+          <FaApple size={20} /> Sign in with Apple
         </button>
-        <p className="text-xs text-gray-400 mt-6 text-center">By signing in, you agree to our Terms of Service and Privacy Policy.</p>
+        <button
+          onClick={() => navigate("/register")}
+          className="text-teal-600 hover:underline mt-2 text-base"
+        >
+          Don't have an account? Register
+        </button>
       </div>
-    </section>
+    </div>
   );
 };
 
