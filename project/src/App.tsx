@@ -13,13 +13,12 @@ import SoundHealing from './components/SoundHealing';
 import Marketplace from './components/Marketplace';
 import WellnessEvents from './components/WellnessEvents';
 import PersonalizedSessions from './components/PersonalizedSessions';
-import DiscussionRooms from './components/DiscussionRooms';
+import DiscussionRoom from './components/DiscussionRoom';
 import ProfessionalPage from './components/ProfessionalPage';
 import Login from './components/Login';
 import SplashCursor from './components/SplashCursor';
 import SplashScreen from './components/SplashScreen';
 import RegisterEvent from './components/RegisterEvent';
-import RoomDetails from './components/RoomDetails';
 import CreateRoom from './components/CreateRoom';
 import RegistrationForm from './components/RegistrationForm';
 import Profile from './components/Profile';
@@ -125,14 +124,14 @@ export default function App() {
             <Route path="/events" element={<WellnessEvents />} />
             <Route path="/personalized-sessions" element={<PersonalizedSessions />} />
             <Route path="/register" element={<RegistrationForm />} />
-            <Route path="/discussion-rooms" element={<DiscussionRooms />} />
-            <Route path="/room-details" element={<RoomDetails />} />
+            <Route path="/discussion-rooms" element={<DiscussionRoom />} />
             <Route path="/create-room" element={<CreateRoom />} />
             <Route path="/professional" element={<ProfessionalPage />} />
             <Route path="/login" element={<Login />} />
             <Route path="/register-event" element={<RegisterEvent />} />
             <Route path="/profile" element={<Profile />} />
             <Route path="/services" element={<ProtectedRoute><Services /></ProtectedRoute>} />
+            
           </Routes>
         </main>
         {location.pathname !== '/login' && location.pathname !== '/register' && <Footer />}
